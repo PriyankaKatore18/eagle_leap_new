@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
 import { useEffect, useRef, useState, useTransition, type FormEvent } from "react";
@@ -450,14 +450,6 @@ export function WhatsAppFloat() {
       ) : null}
 
       <div className="flex items-center gap-3">
-        <div
-          className={cn(
-            "hidden rounded-full border border-slate-200 bg-white/95 px-4 py-2 text-sm font-semibold text-primary shadow-card backdrop-blur md:block",
-            isOpen && "opacity-0",
-          )}
-        >
-          Ask about publishing
-        </div>
         <button
           type="button"
           onClick={() => setIsOpen((current) => !current)}

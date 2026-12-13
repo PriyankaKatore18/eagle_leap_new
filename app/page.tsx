@@ -1,53 +1,44 @@
-import { AuthorTrustShowcase } from "@/components/site/author-trust-showcase";
-import { CtaBand } from "@/components/site/cta-band";
+﻿import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight, Sparkle } from "lucide-react";
 import { FeaturedBooksCarousel } from "@/components/site/featured-books-carousel";
-import { HomeCounterBar } from "@/components/site/home-counter-bar";
-import { HomeHeroCarousel } from "@/components/site/home-hero-carousel";
-import { PublishingJourneyShowcase } from "@/components/site/publishing-journey-showcase";
-import { PublishingServicesShowcase } from "@/components/site/publishing-services-showcase";
 import { SiteShell } from "@/components/site/site-shell";
-import { TestimonialsCarousel } from "@/components/site/testimonials-carousel";
+import { Enquiry } from "@/components/site/editorial-tools";
 import { getCmsContent } from "@/lib/cms-store";
-import { createMetadata } from "@/lib/seo";
-
-export const metadata = createMetadata({
-  title: "Home",
-  description:
-    "Publish smarter, grow faster, and reach wider with Eagle Leap Publication's book publishing, paper publication, printing, journal, and store ecosystem.",
-  path: "/",
-});
+import copy from "@/data/editorial.json";
+import war from "@/assets/featured-books/featured-book-2.jpg";
+import meaning from "@/assets/featured-books/featured-book-7.jpg";
+import organic from "@/assets/featured-books/featured-book-4.png";
 
 export const dynamic = "force-dynamic";
 
-export default async function HomePage() {
-  const content = await getCmsContent();
-  const books = content.products.filter((product) => product.status !== "draft" && product.status !== "archived");
-  const testimonials = content.testimonials.filter((testimonial) => testimonial.status === "published" && testimonial.home !== false);
-
-  return (
-    <SiteShell>
-      <HomeHeroCarousel />
-
-      <HomeCounterBar />
-
-      <AuthorTrustShowcase />
-
-      <FeaturedBooksCarousel books={books} />
-
-      <PublishingServicesShowcase />
-
-      <PublishingJourneyShowcase />
-
-      <TestimonialsCarousel testimonials={testimonials} />
-
-      <CtaBand
-        title="Ready to Publish Your Work?"
-        subtitle="Take the next step in your publishing journey with us."
-        primaryLabel="Publish Your Book"
-        primaryHref="/publish-my-book"
-        secondaryLabel="Submit Paper"
-        secondaryHref="/call-for-paper"
-      />
-    </SiteShell>
-  );
+export default async function HomePage(){
+  const content=await getCmsContent();
+  const books=content.products.filter(book=>book.status!=="draft" && book.status!=="archived");
+  return <SiteShell>
+    <div className="edition">
+      <section className="paper">
+        <div className="spread wrap">
+          <div>
+            <div className="kicker">Eagle Leap Publication</div>
+            <h1>Bringing Authors<br/>and Ideas <em>to<br/>Readers</em></h1>
+            <p>{copy.intro[0]}</p>
+            <div className="actions">
+              <Link className="pill" href="#enquiry">Start Publishing <ArrowRight size={18}/></Link>
+              <Link className="under" href="/about">Discover More About Us</Link>
+            </div>
+          </div>
+          <Link className="shelf" href="/store" aria-label="Explore our books">
+            <div className="sun"/><Sparkle/><Sparkle/>
+            <Image priority src={war} alt="The War Over Words"/>
+            <Image priority src={organic} alt="Manures and Organic Farming"/>
+            <Image priority src={meaning} alt="The Meaning We Withhold"/>
+          </Link>
+        </div>
+      </section>
+      <div className="index-links">{[["Publishing Process","publishing-process"],["Publishing Packages","packages"],["Author Services","author-services"],["Book Marketing","book-marketing"]].map(([label,url])=><Link key={url} href={"/"+url}>{label}<ArrowRight size={17}/></Link>)}</div>
+      <FeaturedBooksCarousel books={books}/>
+      <Enquiry/>
+    </div>
+  </SiteShell>
 }

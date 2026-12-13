@@ -1,86 +1,38 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { Menu, ShoppingBag, X } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
 import { useState } from "react";
-
-import { Button } from "@/components/ui/button";
-import { navigation, siteConfig } from "@/data/site-config";
-import { cn } from "@/lib/utils";
-
+import { siteConfig } from "@/data/site-config";
 import { SiteLogo } from "./site-logo";
 
-export function SiteHeader() {
-  const pathname = usePathname();
-  const [open, setOpen] = useState(false);
-  const headerNavigation = navigation;
+const groups: [string, [string,string][]][] = [
+  ["About", [["Our Company","/about"],["Our Founders","/about#founders"],["Mission & Vision","/about#mission"]]],
+  ["Publishing", [["Publish Your Book","/publish-my-book"],["Publishing Process","/publishing-process"],["Publishing Packages","/packages"],["Academic & Textbook Publishing","/publish-my-book#academic"],["Edited Book Publication","/publish-my-book#edited"],["Thesis to Book","/publish-my-book#thesis"]]],
+  ["Author Services", [["Individual Services","/author-services"],["Writing Services","/author-services#writing"],["Submit New Book","/publish-my-book#publish-book-form"],["Author Dashboard","/author"],["MRP & Royalty Calculator","/royalty-calculator"]]],
+  ["Book Marketing", [["Book Marketing","/book-marketing"],["Author Promotion","/book-marketing#branding"],["PR Services","/book-marketing#press"],["Book Launch & Promotion","/book-marketing#launch"]]],
+  ["Journals", [["Our Journals","/journals"],["BJDD","https://bjddjournal.org/"],["Call for Papers","/call-for-paper"],["Special Issues & Conferences","/journals#institutions"],["Start a Journal","/start-a-journal"]]],
+  ["Resources", [["Blog & Insights","/blog"],["Author Guidelines","/author-guidelines"],["FAQs","/faqs"]]]
+];
 
-  return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-slate-200 bg-white shadow-[0_14px_38px_-24px_rgba(15,23,42,0.35)]">
-      <div className="container-custom flex h-[4.5rem] items-center gap-4 lg:h-20 lg:gap-6">
-        <SiteLogo variant="stacked" size="md" priority />
-
-        <nav className="hidden flex-1 items-center justify-center gap-0.5 xl:flex">
-          {headerNavigation.map((item) => {
-            const active = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
-
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={cn(
-                  "whitespace-nowrap rounded-full px-3.5 py-2 text-[15px] font-medium",
-                  active ? "bg-primary/5 text-accent" : "text-slate-700 hover:bg-slate-100 hover:text-primary",
-                )}
-              >
-                {item.label}
-              </Link>
-            );
-          })}
-        </nav>
-
-        <div className="ml-auto flex shrink-0 items-center gap-2">
-          <Button asChild className="hidden rounded-full bg-accent px-5 text-sm text-white shadow-soft hover:bg-accent/90 md:inline-flex lg:px-6 lg:text-base">
-            <a href={siteConfig.bookStoreUrl} className="inline-flex items-center gap-2">
-              <ShoppingBag className="h-4 w-4" />
-              Book Store
-            </a>
-          </Button>
-          <button
-            type="button"
-            onClick={() => setOpen((value) => !value)}
-            className="rounded-full border border-slate-200 p-2.5 text-primary hover:bg-slate-50 xl:hidden"
-            aria-label="Toggle menu"
-          >
-            {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-          </button>
-        </div>
-      </div>
-
-      {open ? (
-        <div className="border-t border-slate-200 bg-white xl:hidden">
-          <nav className="container-custom flex flex-col gap-2 py-4">
-            {headerNavigation.map((item) => (
-              <div key={item.href} className="rounded-2xl border border-slate-200 bg-slate-50/70 p-2">
-                <Link
-                  href={item.href}
-                  onClick={() => setOpen(false)}
-                  className="block rounded-xl px-4 py-3 text-base font-semibold text-primary"
-                >
-                  {item.label}
-                </Link>
-              </div>
-            ))}
-            <Button asChild className="mt-2 w-full rounded-full bg-accent text-white hover:bg-accent/90">
-              <a href={siteConfig.bookStoreUrl} onClick={() => setOpen(false)} className="inline-flex items-center justify-center gap-2">
-                <ShoppingBag className="h-4 w-4" />
-                Book Store
-              </a>
-            </Button>
-          </nav>
-        </div>
-      ) : null}
-    </header>
-  );
+export function SiteHeader(){
+  const [mobile,setMobile]=useState(false);
+  const [active,setActive]=useState("");
+  function close(){setActive("");setMobile(false)}
+  return <header className="mast" onKeyDown={e=>{if(e.key==="Escape") close()}}
+    onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget)) close()}}
+    onClick={e=>{if((e.target as Element).closest("a")) close()}}>
+    <SiteLogo size="md" priority/>
+    <nav aria-label="Main" id="main-menu" className={mobile?"visible-menu":""}>
+      {groups.map(([name,links])=><div key={name} className="group-menu">
+        <button aria-expanded={active===name} onClick={()=>setActive(active===name?"":name)}>{name}<ChevronDown size={13}/></button>
+        {active===name && <div className="sub-menu">{links.map(([label,url])=><Link key={label} href={url}>{label}</Link>)}</div>}
+      </div>)}
+      <Link href="/printing">Printing</Link>
+      <a href={siteConfig.bookStoreUrl}>Bookshelf <ArrowUpRight size={14}/></a>
+      <Link href="/contact">Contact</Link>
+    </nav>
+    <Link className="pill" href="/publish-my-book">Publish Your Book <ArrowUpRight size={16}/></Link>
+    <button className="toggle-menu" aria-label="Toggle menu" aria-expanded={mobile} aria-controls="main-menu" onClick={()=>setMobile(!mobile)}>{mobile?<X/>:<Menu/>}</button>
+  </header>
 }

@@ -1,11 +1,11 @@
-"use client";
+﻿"use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { useState, useTransition } from "react";
 import { toast } from "sonner";
 
-import { packagePlans } from "@/data/forms-data";
+import { packageNames } from "@/data/package-names";
 import { siteConfig } from "@/data/site-config";
 import { submitPublishRequest } from "@/lib/api";
 import { publishBookSchema, type PublishBookValues } from "@/schemas/forms";
@@ -36,7 +36,7 @@ export function PublishBookForm({ className }: PublishBookFormProps) {
       numberOfPages: 0,
       language: "",
       bookType: "Academic",
-      selectedPackage: packagePlans[1]?.name ?? "",
+      selectedPackage: packageNames[0] ?? "",
       message: "",
     },
   });
@@ -135,8 +135,8 @@ export function PublishBookForm({ className }: PublishBookFormProps) {
             {...form.register("selectedPackage")}
             className="h-12 w-full rounded-md border border-input bg-background px-3 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
           >
-            {packagePlans.map((plan) => (
-              <option key={plan.name}>{plan.name}</option>
+            {packageNames.map((plan) => (
+              <option key={plan}>{plan}</option>
             ))}
           </select>
           <ErrorText message={form.formState.errors.selectedPackage?.message} />

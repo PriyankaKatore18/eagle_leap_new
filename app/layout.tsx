@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import { Manrope, Source_Serif_4 } from "next/font/google";
 import type { ReactNode } from "react";
 
@@ -7,6 +7,7 @@ import { ToasterProvider } from "@/components/providers/toaster-provider";
 import { siteConfig } from "@/data/site-config";
 
 import "./globals.css";
+import "./editorial.css";
 
 const manrope = Manrope({
   subsets: ["latin"],
