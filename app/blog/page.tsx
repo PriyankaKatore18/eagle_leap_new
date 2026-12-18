@@ -39,6 +39,12 @@ export default async function BlogPage() {
         title="Latest Insights & Publishing Knowledge"
         subtitle="Explore expert insights on book publishing, ISBN & ISSN processes, research writing, and printing solutions."
         breadcrumbs={[{ label: "Blog" }]}
+        backgroundSrc="/images/blog-banner.png"
+        backgroundAlt="Books, writing, publishing, and research imagery"
+        backgroundImageClassName="object-cover opacity-100"
+        className="blog-hero"
+        contentClassName="blog-hero-content"
+        overlayClassName="!bg-none"
       />
 
       <section className="py-24">

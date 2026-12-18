@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import type { LucideIcon } from "lucide-react";
 import {
   ArrowRight,
@@ -17,13 +17,10 @@ import {
   Sparkles,
   Type,
 } from "lucide-react";
-
 import { Button } from "@/components/ui/button";
 import { serviceCards } from "@/data/site-data";
 import { cn } from "@/lib/utils";
-
 type ServiceIconMap = Record<string, LucideIcon>;
-
 const serviceIcons: ServiceIconMap = {
   "Book Publishing": BookOpenText,
   "Editing & Proofreading": FilePenLine,
@@ -38,7 +35,6 @@ const serviceIcons: ServiceIconMap = {
   "Bulk Printing": Boxes,
   "Book Marketing": Megaphone,
 };
-
 function InkFeatherDecoration({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 220 360" className={className} aria-hidden="true">
@@ -48,7 +44,6 @@ function InkFeatherDecoration({ className }: { className?: string }) {
           <stop offset="1" stopColor="#f97316" />
         </linearGradient>
       </defs>
-
       <path
         d="M22 18C64 4 108 0 166 18C138 26 103 40 72 58C50 71 32 89 19 112"
         stroke="url(#inkAccent)"
@@ -68,7 +63,6 @@ function InkFeatherDecoration({ className }: { className?: string }) {
           opacity={0.44 - index * 0.024}
         />
       ))}
-
       <path
         d="M95 103C115 94 145 96 174 108C146 132 126 160 112 198C98 238 88 277 73 320C57 292 49 263 50 229C51 180 66 134 95 103Z"
         stroke="#21345f"
@@ -84,7 +78,6 @@ function InkFeatherDecoration({ className }: { className?: string }) {
       <path d="M141 136C155 149 167 166 175 184" stroke="#21345f" strokeWidth="1.5" strokeLinecap="round" opacity="0.45" />
       <path d="M137 158C153 176 163 196 168 215" stroke="#21345f" strokeWidth="1.5" strokeLinecap="round" opacity="0.45" />
       <path d="M130 182C144 202 153 222 157 244" stroke="#21345f" strokeWidth="1.5" strokeLinecap="round" opacity="0.45" />
-
       <path
         d="M19 272C31 255 54 247 77 252C90 255 101 264 106 280V330H14V292C14 285 16 278 19 272Z"
         fill="none"
@@ -98,7 +91,6 @@ function InkFeatherDecoration({ className }: { className?: string }) {
     </svg>
   );
 }
-
 function BookStackDecoration({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 260 320" className={className} aria-hidden="true">
@@ -118,7 +110,6 @@ function BookStackDecoration({ className }: { className?: string }) {
         fill="none"
         opacity="0.42"
       />
-
       <path
         d="M36 262L168 240L236 274L106 296L36 262Z"
         fill="none"
@@ -146,7 +137,6 @@ function BookStackDecoration({ className }: { className?: string }) {
       <path d="M168 240V202" stroke="#21345f" strokeWidth="1.8" opacity="0.58" />
       <path d="M180 203V166" stroke="#21345f" strokeWidth="1.8" opacity="0.58" />
       <path d="M188 165V127" stroke="#21345f" strokeWidth="1.8" opacity="0.58" />
-
       <path
         d="M178 138C178 90 146 64 116 54C97 47 72 48 54 57L46 181L176 159L178 138Z"
         fill="none"
@@ -160,7 +150,6 @@ function BookStackDecoration({ className }: { className?: string }) {
     </svg>
   );
 }
-
 function ServiceCard({
   description,
   icon: Icon,
@@ -174,51 +163,33 @@ function ServiceCard({
 }) {
   return (
     <article className="group relative h-full overflow-hidden rounded-[2rem] border border-[#eadfce] bg-white px-5 pb-5 pt-5 shadow-[0_28px_70px_-52px_rgba(15,23,42,0.34)] transition-smooth hover:-translate-y-1.5 hover:shadow-[0_36px_80px_-50px_rgba(15,23,42,0.34)] sm:px-6 sm:pb-6">
-      <div className="absolute bottom-5 left-0 top-16 w-[3px] rounded-r-full bg-primary" />
-
-      <span
-        className="absolute right-5 top-0 flex h-10 w-11 items-center justify-center bg-accent text-sm font-extrabold text-white shadow-[0_18px_30px_-20px_rgba(249,115,22,0.55)]"
-        style={{ clipPath: "polygon(0 0,100% 0,100% 82%,76% 100%,0 100%)" }}
-      >
-        {String(index + 1).padStart(2, "0")}
-      </span>
-
       <div className="relative z-10">
-        <div className="flex h-16 w-16 items-center justify-center rounded-[1.2rem] bg-primary text-accent shadow-[0_26px_55px_-30px_rgba(15,23,42,0.56)] sm:h-20 sm:w-20 sm:rounded-[1.35rem]">
-          <Icon className="h-7 w-7 sm:h-9 sm:w-9" />
+        <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#f5f2ec] text-[#8b6c3f]">
+          <Icon className="h-5 w-5" />
         </div>
-
-        <h3 className="mt-5 text-[1.45rem] font-extrabold leading-[1.06] text-primary sm:mt-6 sm:text-[1.7rem] xl:text-[1.95rem]">
+        <h3 className="mt-5 text-xl font-bold leading-snug text-primary">
           {title}
         </h3>
-
-        <p className="mt-4 text-sm leading-7 text-slate-600 sm:text-base sm:leading-8">{description}</p>
-
+        <p className="mt-3 text-sm leading-6 text-slate-600">{description}</p>
         <div className="mt-5 h-[3px] w-10 rounded-full bg-accent" />
       </div>
     </article>
   );
 }
-
 export function PublishingServicesShowcase() {
   const decoratedCards = serviceCards.map((card, index) => ({
     ...card,
     icon: serviceIcons[card.title] ?? BookOpenText,
     index,
   }));
-
   return (
-    <section className="relative overflow-hidden bg-[linear-gradient(180deg,#fffdfa_0%,#ffffff_52%,#fffaf4_100%)] py-24 sm:py-28">
+    <section className="relative overflow-hidden bg-[linear-gradient(180deg,#fffdfa_0%,#ffffff_52%,#fffaf4_100%)] py-16 sm:py-20">
       <div className="pointer-events-none absolute left-0 top-20 h-72 w-72 rounded-full bg-[radial-gradient(circle,#ffedd5_0%,rgba(255,237,213,0.2)_38%,transparent_72%)] blur-3xl" />
       <div className="pointer-events-none absolute right-0 top-28 h-72 w-72 rounded-full bg-[radial-gradient(circle,#dbeafe_0%,rgba(219,234,254,0.18)_34%,transparent_72%)] blur-3xl" />
       <div className="pointer-events-none absolute bottom-14 left-1/2 h-72 w-72 -translate-x-1/2 rounded-full bg-[radial-gradient(circle,#ffedd5_0%,rgba(255,237,213,0.22)_36%,transparent_72%)] blur-3xl" />
-
-      <InkFeatherDecoration className="pointer-events-none absolute left-0 top-4 hidden w-[13rem] xl:block" />
-      <BookStackDecoration className="pointer-events-none absolute bottom-28 right-0 hidden w-[14.5rem] xl:block" />
-
+      {/* Decorative edge illustrations are hidden for a calmer service section. */}
       <div className="pointer-events-none absolute right-16 top-[22rem] hidden h-24 w-24 bg-[radial-gradient(circle,#f1d8bb_1.4px,transparent_1.4px)] [background-size:12px_12px] opacity-60 xl:block" />
       <div className="pointer-events-none absolute left-16 bottom-28 hidden h-28 w-28 bg-[radial-gradient(circle,#f1d8bb_1.4px,transparent_1.4px)] [background-size:12px_12px] opacity-50 xl:block" />
-
       <div className="container-custom relative z-10">
         <div className="mx-auto max-w-5xl text-center">
           <div className="flex items-center justify-center gap-3 text-accent sm:gap-4">
@@ -228,21 +199,18 @@ export function PublishingServicesShowcase() {
             <Sparkles className="h-4 w-4 text-[#e6a442]" />
             <span className="hidden h-px w-16 bg-gradient-to-l from-transparent via-accent/40 to-accent/80 sm:block lg:w-24" />
           </div>
-
           <h2 className="mx-auto mt-5 max-w-6xl text-balance font-display text-[2.1rem] font-extrabold leading-[1.04] tracking-[-0.04em] text-primary sm:text-[3rem] lg:text-[4.65rem]">
-            <span className="block">Everything Your Book Needs —</span>
+            <span className="block lg:whitespace-nowrap">Everything Your Book Needs —</span>
             <span className="block">
               <span className="text-accent">All in One Place</span>
             </span>
           </h2>
-
           <p className="mx-auto mt-6 max-w-4xl text-base leading-relaxed text-slate-500 sm:text-xl">
             From editorial refinement and professional design to ISBN support, premium printing, global distribution, and
             book marketing — everything you need to publish with confidence, under one roof.
           </p>
         </div>
-
-        <div className="mt-14 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+        <div className="mt-14 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
           {decoratedCards.map((card) => (
             <ServiceCard
               key={card.title}
@@ -253,7 +221,6 @@ export function PublishingServicesShowcase() {
             />
           ))}
         </div>
-
         <div className="mt-12 flex items-center justify-center gap-4">
           <span className="hidden h-px w-20 bg-gradient-to-r from-transparent via-accent/35 to-accent/75 lg:block" />
           <Feather className="hidden h-4 w-4 text-accent lg:block" />

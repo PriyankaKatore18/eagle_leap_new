@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import type { LucideIcon } from "lucide-react";
 import {
   ArrowRight,
@@ -189,7 +189,7 @@ function TrustCard({ feature, featured }: { feature: TrustFeature; featured?: bo
           featured ? "text-white/16" : "text-primary/14",
         )}
       >
-        {feature.number}
+        
       </span>
 
       <div className="relative z-10 mt-6 max-w-[18rem]">
@@ -222,38 +222,22 @@ export function AuthorTrustShowcase() {
           <div className="flex items-center justify-center gap-3 text-accent sm:gap-4">
             <span className="hidden h-px w-16 bg-gradient-to-r from-transparent via-accent/40 to-accent/80 sm:block lg:w-28" />
             <Feather className="h-5 w-5 text-primary/80" />
-            <p className="text-[0.72rem] font-semibold uppercase tracking-[0.42em] text-accent sm:text-[0.82rem]">Why Authors Trust Us</p>
+            <p className="text-[0.72rem] font-semibold uppercase tracking-[0.28em] text-accent sm:text-[0.78rem]">Why Authors Choose Us</p>
             <span className="hidden h-px w-16 bg-gradient-to-l from-transparent via-accent/40 to-accent/80 sm:block lg:w-28" />
           </div>
 
-          <h2 className="mx-auto mt-5 max-w-5xl text-balance font-display text-[2.1rem] font-extrabold leading-[1.06] tracking-[-0.04em] text-primary sm:text-[3rem] lg:text-[4.6rem]">
-            <span className="block">Publishing with purpose.</span>
-            <span className="mt-1 block">
-              <span className="text-primary">Built on </span>
-              <span className="font-serif italic text-accent">quality, clarity,</span>
-              <span className="text-primary"> and </span>
-              <span className="font-serif italic text-accent">trust.</span>
-            </span>
+          <h2 className="mx-auto mt-4 max-w-4xl text-balance font-display text-[2rem] font-bold leading-[1.1] tracking-[-0.035em] text-primary sm:text-[2.7rem] lg:text-[3.5rem]">
+            Expert support for <span className="font-display italic text-accent">every step.</span>
           </h2>
 
-          <p className="mx-auto mt-6 max-w-3xl text-base leading-relaxed text-slate-600 sm:text-xl">
-            From careful editorial support and thoughtful book design to quality printing, ISBN assistance, and responsive
-            communication, we bring every stage of publishing together under one roof.
-            <strong className="mt-3 block font-semibold text-primary">
-              Because every manuscript deserves to become a book its author is proud to publish.
-            </strong>
+          <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
+            From your first manuscript review to print and distribution, our team helps you publish with confidence.
           </p>
         </div>
 
-        <div className="relative mx-auto mt-10 hidden h-48 w-full max-w-[48rem] md:block lg:h-56">
-          <PaperSheet className="left-0 top-3 -rotate-[16deg]" />
-          <PaperSheet className="right-4 top-2 rotate-[16deg]" />
-          <OpenBookIllustration />
-        </div>
-
-        <div className="relative z-10 mt-8 grid gap-6 lg:grid-cols-3 xl:-mt-1">
+        <div className="relative z-10 mt-8 grid gap-5 sm:grid-cols-2 xl:grid-cols-3 xl:-mt-1 trust-cards">
           <TrustCard feature={trustFeatures[0]} />
-          <TrustCard feature={trustFeatures[1]} featured />
+          <TrustCard feature={trustFeatures[1]} />
           <TrustCard feature={trustFeatures[2]} />
           <TrustCard feature={trustFeatures[3]} />
           <TrustCard feature={trustFeatures[4]} />
@@ -281,3 +265,4 @@ export function AuthorTrustShowcase() {
     </section>
   );
 }
+

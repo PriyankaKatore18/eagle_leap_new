@@ -9,7 +9,7 @@ import { SiteLogo } from "./site-logo";
 const groups: [string, [string,string][]][] = [
   ["About", [["Our Company","/about"],["Our Founders","/about#founders"],["Mission & Vision","/about#mission"]]],
   ["Publishing", [["Publish Your Book","/publish-my-book"],["Publishing Process","/publishing-process"],["Publishing Packages","/packages"],["Academic & Textbook Publishing","/publish-my-book#academic"],["Edited Book Publication","/publish-my-book#edited"],["Thesis to Book","/publish-my-book#thesis"]]],
-  ["Author Services", [["Individual Services","/author-services"],["Writing Services","/author-services#writing"],["Submit New Book","/publish-my-book#publish-book-form"],["Author Dashboard","/author"],["MRP & Royalty Calculator","/royalty-calculator"]]],
+  ["Author Services", [["Individual Services","/author-services"],["Writing Services","/author-services#writing"],["Submit New Book","/publish-my-book#publish-book-form"],["Author Dashboard",siteConfig.authorDashboardUrl],["MRP & Royalty Calculator","/royalty-calculator"]]],
   ["Book Marketing", [["Book Marketing","/book-marketing"],["Author Promotion","/book-marketing#branding"],["PR Services","/book-marketing#press"],["Book Launch & Promotion","/book-marketing#launch"]]],
   ["Journals", [["Our Journals","/journals"],["BJDD","https://bjddjournal.org/"],["Call for Papers","/call-for-paper"],["Special Issues & Conferences","/journals#institutions"],["Start a Journal","/start-a-journal"]]],
   ["Resources", [["Blog & Insights","/blog"],["Author Guidelines","/author-guidelines"],["FAQs","/faqs"]]]

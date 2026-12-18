@@ -38,8 +38,12 @@ export default function PrintingPage() {
         title="Professional Printing Solutions for Institutions & Businesses"
         subtitle="From ID cards to academic books, we provide high-quality printing services with reliable delivery and affordable pricing."
         breadcrumbs={[{ label: "Printing" }]}
-        backgroundSrc={heroImages.printingHero}
+        backgroundSrc="/images/printing-hero.png"
         backgroundAlt="Professional printing machinery and production setup"
+        backgroundImageClassName="object-cover opacity-100"
+        className="printing-hero"
+        contentClassName="printing-hero-content"
+        overlayClassName="!bg-none"
       />
 
       <section className="py-24">

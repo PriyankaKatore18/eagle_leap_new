@@ -1,7 +1,8 @@
 export const siteConfig = {
   name: "Eagle Leap Publication",
   shortName: "Eagle Leap",
-  bookStoreUrl: "https://book.xilvoraink.com/",
+  bookStoreUrl: "https://shop.eagleleappublication.com",
+  authorDashboardUrl: "https://shop.eagleleappublication.com/authors",
   description:
     "Professional ISBN book publishing, ISSN journal support, secure ebooks, academic printing, and distribution services from Pune.",
   email: "hello@eagleleap.in",

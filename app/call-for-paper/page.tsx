@@ -68,6 +68,12 @@ export default async function CallForPaperPage() {
         title="Call for Paper - Publish Your Research"
         subtitle="Submit your research paper, article, or book chapter in our ongoing ISBN-based edited volumes and get professionally published."
         breadcrumbs={[{ label: "Call for Paper" }]}
+        backgroundSrc="/images/call-paper-banner.png"
+        backgroundAlt="Books and research imagery for the call for papers"
+        backgroundImageClassName="object-cover opacity-100"
+        className="call-paper-hero"
+        contentClassName="call-paper-hero-content"
+        overlayClassName="!bg-none"
       />
 
       <section className="py-24">
